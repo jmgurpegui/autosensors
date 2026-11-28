@@ -285,7 +285,6 @@ export const SENSORS: Sensor[] = [
     workshopTip:
       'Una lectura de -40°C en diagnosis suele indicar circuito abierto o conector sulfatado; +140°C apunta a cortocircuito a masa.',
     imgSensor: '/assets/sensores/ect.webp',
-    imgDiagram: '/assets/aistudio/sensor_10_ect_3765e1d7.png',
     photoSource: { label: 'Bosch Motorsport · NTC M12', url: 'https://www.bosch-motorsport.com/products/sensors/temperature/temperature-sensor-ntc-m12/' },
     curveShared: true,
     imgCurve: '/assets/aistudio/curva_10_ect_02a59d7b.png',
@@ -448,7 +447,8 @@ export const SENSORS: Sensor[] = [
     dtcs: ['C1000', 'U0140', 'B1100'],
     workshopTip:
       'Tras sustituir un parabrisas o reparar geometría de ejes es obligatorio ejecutar calibración estática (panel) o dinámica con equipo de diagnosis.',
-    imgSensor: '/assets/aistudio/sensor_17_camara_frontal_adas_9dca60b1.png',
+    imgSensor: '/assets/sensores/camara-frontal-adas.webp',
+    photoSource: { label: 'Bosch Mobility · cámara frontal MPC4', url: 'https://www.bosch-mobility.com/en/solutions/camera/multi-purpose-camera/' },
     imgCurve: '/assets/aistudio/curva_17_camara_frontal_adas_a0db04d6.png',
     videoTimestampSec: 1480,
   },
@@ -472,7 +472,6 @@ export const SENSORS: Sensor[] = [
     workshopTip:
       'Inspecciona el soporte y el ángulo de desalineación en valores reales; pequeñas desviaciones >1° bloquean el ACC.',
     imgSensor: '/assets/sensores/radar-frontal.webp',
-    imgDiagram: '/assets/aistudio/sensor_18_radar_frontal_77ghz_a2af5e83.png',
     photoSource: { label: 'Bosch Mobility · Radar Premium', url: 'https://www.bosch-mobility.com/en/solutions/sensors/radar-sensor/' },
     imgCurve: '/assets/aistudio/curva_18_radar_frontal_77ghz_24bf08f9.png',
     videoTimestampSec: 1480,
@@ -630,7 +629,6 @@ export const SENSORS: Sensor[] = [
     workshopTip:
       'Nunca midas resistencia con óhmetro en un sensor ABS activo (puede dañarse); comprueba corriente 7/14 mA con pinza amperimétrica o resistencia en serie.',
     imgSensor: '/assets/sensores/velocidad-rueda.webp',
-    imgDiagram: '/assets/aistudio/sensor_25_velocidad_rueda_wss_d63f428b.png',
     photoSource: { label: 'Bosch Mobility · sensor activo de rueda', url: 'https://www.bosch-mobility.com/en/solutions/sensors/wheel-speed-sensor/' },
     imgCurve: '/assets/aistudio/curva_25_velocidad_rueda_wss_40385c8b.png',
     videoTimestampSec: 1100,
@@ -655,7 +653,6 @@ export const SENSORS: Sensor[] = [
     workshopTip:
       'Con ruedas rectas el valor en diagnosis debe marcar 0,0° (±1°); tras desconectar batería o alinear, realiza calibración de punto cero.',
     imgSensor: '/assets/sensores/angulo-direccion.webp',
-    imgDiagram: '/assets/aistudio/sensor_26_angulo_direccion_sas_62990f82.png',
     photoSource: { label: 'Bosch Motorsport · LWS', url: 'https://www.bosch-motorsport.com/products/sensors/steering-wheel-angle/steering-wheel-angle-sensor-lws/' },
     imgCurve: '/assets/aistudio/curva_26_angulo_direccion_sas_7569a914.png',
     videoTimestampSec: 1308,
@@ -748,7 +745,6 @@ export const SENSORS: Sensor[] = [
     workshopTip:
       'Norma PRL obligatoria (RA5): desconecta la batería y espera el tiempo de descarga de condensadores antes de manipular conectores amarillos SRS.',
     imgSensor: '/assets/sensores/impacto.webp',
-    imgDiagram: '/assets/aistudio/sensor_30_crash_sensor_airbag_18f89b1a.png',
     photoSource: { label: 'Bosch Mobility · PAS', url: 'https://www.bosch-mobility.com/en/solutions/sensors/peripheral-acceleration-sensor/' },
     imgCurve: '/assets/aistudio/curva_30_crash_sensor_airbag_bee2d82a.png',
     videoTimestampSec: 1447,
@@ -773,7 +769,6 @@ export const SENSORS: Sensor[] = [
     workshopTip:
       'Nunca te arrodilles sobre la banqueta del copiloto durante reparaciones interiores: fractura las pistas conductoras de la esterilla FSR.',
     imgSensor: '/assets/sensores/ocupacion-asiento.webp',
-    imgDiagram: '/assets/aistudio/sensor_31_ocupacion_asiento_sbr_b81c9ea6.png',
     photoSource: { label: 'IEE · esterilla SBR', url: 'https://iee-sensing.com/automotive/safety-and-comfort/seat-belt-reminder/' },
     imgCurve: '/assets/aistudio/curva_31_ocupacion_asiento_sbr_d26ccc8f.png',
   },
