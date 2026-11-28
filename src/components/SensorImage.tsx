@@ -46,7 +46,9 @@ export function SensorImage({
   return (
     <div className={`relative overflow-hidden ${containerClassName}`} onClick={onClick}>
       <img
-        src={src}
+        src={src.startsWith('/') && !src.startsWith('//')
+          ? import.meta.env.BASE_URL + src.slice(1)
+          : src}
         alt={alt}
         referrerPolicy="no-referrer"
         loading={priority ? 'eager' : 'lazy'}
