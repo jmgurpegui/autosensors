@@ -1,0 +1,6 @@
+{
+  "name": "SensorQuiz FP",
+  "description": "Aplicación móvil gamificada para identificar los 45 sensores de automoción en Formación Profesional con repetición espaciada, perfil conectado y ranking en tiempo real.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,229 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado del alumno de FP conectado con Google (contiene PII aislada).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "alias": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "fpGroup": {
+          "type": "string",
+          "enum": ["EMV1", "EMV2", "AUT1", "AUT2", "ICEAV", "Otro"]
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "alias", "fpGroup", "photoURL", "email", "createdAt", "updatedAt"]
+    },
+    "SensorMastery": {
+      "title": "SensorMastery",
+      "description": "Estado de repetición espaciada activa (Leitner / SM-2) por sensor para un alumno.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sensorId": {
+          "type": "integer"
+        },
+        "box": {
+          "type": "integer"
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "wrongCount": {
+          "type": "integer"
+        },
+        "lastResult": {
+          "type": "string",
+          "enum": ["correct", "wrong"]
+        },
+        "nextReviewMs": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "sensorId",
+        "box",
+        "correctCount",
+        "wrongCount",
+        "lastResult",
+        "nextReviewMs",
+        "updatedAt"
+      ]
+    },
+    "GameSession": {
+      "title": "GameSession",
+      "description": "Registro inmutable de una partida completada por un alumno.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["photo", "spaced", "curve", "dtc"]
+        },
+        "categoryFilter": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "score": {
+          "type": "integer"
+        },
+        "correctAnswers": {
+          "type": "integer"
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "maxStreak": {
+          "type": "integer"
+        },
+        "durationSec": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "mode",
+        "categoryFilter",
+        "score",
+        "correctAnswers",
+        "totalQuestions",
+        "maxStreak",
+        "durationSec",
+        "createdAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Ficha pública de clasificación en tiempo real sin PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "alias": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "fpGroup": {
+          "type": "string",
+          "enum": ["EMV1", "EMV2", "AUT1", "AUT2", "ICEAV", "Otro"]
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "totalXp": {
+          "type": "integer"
+        },
+        "bestStreak": {
+          "type": "integer"
+        },
+        "accuracy": {
+          "type": "integer"
+        },
+        "totalAnswered": {
+          "type": "integer"
+        },
+        "totalCorrect": {
+          "type": "integer"
+        },
+        "masteredCount": {
+          "type": "integer"
+        },
+        "gamesPlayed": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "alias",
+        "photoURL",
+        "fpGroup",
+        "visibility",
+        "totalXp",
+        "bestStreak",
+        "accuracy",
+        "totalAnswered",
+        "totalCorrect",
+        "masteredCount",
+        "gamesPlayed",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfil privado del alumno autenticado (PII aislada)."
+    },
+    "/users/{uid}/mastery/{sensorId}": {
+      "schema": { "$ref": "#/entities/SensorMastery" },
+      "description": "Progreso de repetición espaciada activa de cada uno de los 45 sensores."
+    },
+    "/users/{uid}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/GameSession" },
+      "description": "Historial inmutable de rondas completadas por el alumno."
+    },
+    "/leaderboard/{uid}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Clasificación en tiempo real visible para alumnos autenticados sin exponer PII."
+    }
+  }
+}

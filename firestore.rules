@@ -1,0 +1,214 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // === Reusable Hardened Primitives ===
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isVerifiedOwner(uid) {
+      return isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSensorId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 2 && id.matches('^([1-9]|[1-3][0-9]|4[0-5])$');
+    }
+
+    function isValidFpGroup(group) {
+      return group is string && group in ['EMV1', 'EMV2', 'AUT1', 'AUT2', 'ICEAV', 'Otro'];
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // === Validation Blueprints ===
+    function isValidUserProfile(data, uid) {
+      return data.keys().hasAll(['uid', 'alias', 'fpGroup', 'photoURL', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'alias', 'fpGroup', 'photoURL', 'email', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == uid && data.uid == request.auth.uid && isValidId(data.uid)
+        && data.alias is string && data.alias.size() >= 2 && data.alias.size() <= 40
+        && isValidFpGroup(data.fpGroup)
+        && data.photoURL is string && data.photoURL.size() <= 500
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSensorMastery(data, uid, sensorId) {
+      return data.keys().hasAll(['uid', 'sensorId', 'box', 'correctCount', 'wrongCount', 'lastResult', 'nextReviewMs', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'sensorId', 'box', 'correctCount', 'wrongCount', 'lastResult', 'nextReviewMs', 'updatedAt'])
+        && data.uid is string && data.uid == uid && data.uid == request.auth.uid && isValidId(data.uid)
+        && data.sensorId is int && data.sensorId >= 1 && data.sensorId <= 45 && data.sensorId == int(sensorId)
+        && data.box is int && data.box >= 0 && data.box <= 5
+        && data.correctCount is int && data.correctCount >= 0 && data.correctCount <= 10000
+        && data.wrongCount is int && data.wrongCount >= 0 && data.wrongCount <= 10000
+        && data.lastResult is string && data.lastResult in ['correct', 'wrong']
+        && data.nextReviewMs is number && data.nextReviewMs >= 0 && data.nextReviewMs <= 4102444800000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGameSession(data, uid) {
+      return data.keys().hasAll(['uid', 'mode', 'categoryFilter', 'score', 'correctAnswers', 'totalQuestions', 'maxStreak', 'durationSec', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'mode', 'categoryFilter', 'score', 'correctAnswers', 'totalQuestions', 'maxStreak', 'durationSec', 'createdAt'])
+        && data.uid is string && data.uid == uid && data.uid == request.auth.uid && isValidId(data.uid)
+        && data.mode is string && data.mode in ['photo', 'spaced', 'curve', 'dtc']
+        && data.categoryFilter is string && data.categoryFilter.size() >= 1 && data.categoryFilter.size() <= 40
+        && data.score is int && data.score >= 0 && data.score <= 50000
+        && data.correctAnswers is int && data.correctAnswers >= 0 && data.correctAnswers <= 50
+        && data.totalQuestions is int && data.totalQuestions >= 1 && data.totalQuestions <= 50
+        && data.correctAnswers <= data.totalQuestions
+        && data.maxStreak is int && data.maxStreak >= 0 && data.maxStreak <= data.totalQuestions
+        && data.durationSec is int && data.durationSec >= 1 && data.durationSec <= 3600
+        && data.createdAt is timestamp;
+    }
+
+    function isValidLeaderboardEntry(data, uid) {
+      return data.keys().hasAll([
+          'uid', 'alias', 'photoURL', 'fpGroup', 'visibility',
+          'totalXp', 'bestStreak', 'accuracy', 'totalAnswered',
+          'totalCorrect', 'masteredCount', 'gamesPlayed', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'alias', 'photoURL', 'fpGroup', 'visibility',
+          'totalXp', 'bestStreak', 'accuracy', 'totalAnswered',
+          'totalCorrect', 'masteredCount', 'gamesPlayed', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == uid && data.uid == request.auth.uid && isValidId(data.uid)
+        && data.alias is string && data.alias.size() >= 2 && data.alias.size() <= 40
+        && data.photoURL is string && data.photoURL.size() <= 500
+        && isValidFpGroup(data.fpGroup)
+        && data.visibility is string && data.visibility == 'public'
+        && data.totalXp is int && data.totalXp >= 0 && data.totalXp <= 10000000
+        && data.bestStreak is int && data.bestStreak >= 0 && data.bestStreak <= 500
+        && data.accuracy is int && data.accuracy >= 0 && data.accuracy <= 100
+        && data.totalAnswered is int && data.totalAnswered >= 0 && data.totalAnswered <= 100000
+        && data.totalCorrect is int && data.totalCorrect >= 0 && data.totalCorrect <= data.totalAnswered
+        && data.masteredCount is int && data.masteredCount >= 0 && data.masteredCount <= 45
+        && data.gamesPlayed is int && data.gamesPlayed >= 0 && data.gamesPlayed <= 10000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // === 1. Private User Profile (PII Isolated) ===
+    match /users/{uid} {
+      allow get: if isOwner(uid) && isValidId(uid);
+      allow list: if false;
+
+      allow create: if isVerifiedOwner(uid)
+        && isValidId(uid)
+        && isValidUserProfile(incoming(), uid)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedOwner(uid)
+        && isValidId(uid)
+        && isValidUserProfile(incoming(), uid)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['alias', 'fpGroup', 'photoURL', 'updatedAt']);
+
+      allow delete: if false;
+
+      // === 2. Spaced Repetition Mastery Subcollection ===
+      match /mastery/{sensorId} {
+        allow get: if isOwner(uid) && isValidId(uid) && isValidSensorId(sensorId);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerifiedOwner(uid)
+          && isValidId(uid)
+          && isValidSensorId(sensorId)
+          && isValidSensorMastery(incoming(), uid, sensorId)
+          && incoming().updatedAt == request.time
+          && existsAfter(/databases/$(database)/documents/users/$(uid));
+
+        allow update: if isVerifiedOwner(uid)
+          && isValidId(uid)
+          && isValidSensorId(sensorId)
+          && isValidSensorMastery(incoming(), uid, sensorId)
+          && incoming().uid == existing().uid
+          && incoming().sensorId == existing().sensorId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['box', 'correctCount', 'wrongCount', 'lastResult', 'nextReviewMs', 'updatedAt'])
+          && exists(/databases/$(database)/documents/users/$(uid));
+
+        allow delete: if false;
+      }
+
+      // === 3. Immutable Game Sessions Subcollection ===
+      match /sessions/{sessionId} {
+        allow get: if isOwner(uid) && isValidId(uid) && isValidId(sessionId);
+        allow list: if isOwner(uid) && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerifiedOwner(uid)
+          && isValidId(uid)
+          && isValidId(sessionId)
+          && isValidGameSession(incoming(), uid)
+          && incoming().createdAt == request.time
+          && existsAfter(/databases/$(database)/documents/users/$(uid));
+
+        allow update, delete: if false;
+      }
+    }
+
+    // === 4. Real-Time Public Leaderboard (Zero PII) ===
+    match /leaderboard/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && resource.data.visibility == 'public';
+      allow list: if isSignedIn() && resource.data.visibility == 'public';
+
+      allow create: if isVerifiedOwner(uid)
+        && isValidId(uid)
+        && isValidLeaderboardEntry(incoming(), uid)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/users/$(uid));
+
+      allow update: if isVerifiedOwner(uid)
+        && isValidId(uid)
+        && isValidLeaderboardEntry(incoming(), uid)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().visibility == existing().visibility
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Profile metadata sync (alias / fpGroup / photoURL)
+          incoming().diff(existing()).affectedKeys().hasOnly(['alias', 'fpGroup', 'photoURL', 'updatedAt'])
+          ||
+          // Action 2: Round score & mastery stats update
+          (
+            incoming().totalXp >= existing().totalXp
+            && incoming().gamesPlayed >= existing().gamesPlayed
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'totalXp', 'bestStreak', 'accuracy', 'totalAnswered',
+              'totalCorrect', 'masteredCount', 'gamesPlayed', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if false;
+    }
+  }
+}

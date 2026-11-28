@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="400" viewBox="0 0 520 400" role="img" aria-labelledby="title description">
+  <title id="title">Aceite · transductor analógico</title>
+  <desc id="description">Ejemplo didáctico. Ejemplo de salida: 0,5–4,5 V</desc>
+  <rect width="520" height="400" fill="#ffffff"/>
+  <g font-family="system-ui, sans-serif" font-size="18" fill="#0f172a">
+    <text x="22" y="33" font-weight="700" font-size="22">Aceite · transductor analógico</text>
+    <text x="22" y="58" fill="#475569">Ejemplo didáctico</text>
+    <path d="M96.00 75V295" stroke="#cbd5e1"/>
+    <text x="96.00" y="322" text-anchor="middle">0</text>
+    <path d="M174.40 75V295" stroke="#cbd5e1"/>
+    <text x="174.40" y="322" text-anchor="middle">2</text>
+    <path d="M252.80 75V295" stroke="#cbd5e1"/>
+    <text x="252.80" y="322" text-anchor="middle">4</text>
+    <path d="M331.20 75V295" stroke="#cbd5e1"/>
+    <text x="331.20" y="322" text-anchor="middle">6</text>
+    <path d="M409.60 75V295" stroke="#cbd5e1"/>
+    <text x="409.60" y="322" text-anchor="middle">8</text>
+    <path d="M488.00 75V295" stroke="#cbd5e1"/>
+    <text x="488.00" y="322" text-anchor="middle">10</text>
+    <path d="M96 295.00H488" stroke="#cbd5e1"/>
+    <text x="83" y="301.00" text-anchor="end">0</text>
+    <path d="M96 251.00H488" stroke="#cbd5e1"/>
+    <text x="83" y="257.00" text-anchor="end">1</text>
+    <path d="M96 207.00H488" stroke="#cbd5e1"/>
+    <text x="83" y="213.00" text-anchor="end">2</text>
+    <path d="M96 163.00H488" stroke="#cbd5e1"/>
+    <text x="83" y="169.00" text-anchor="end">3</text>
+    <path d="M96 119.00H488" stroke="#cbd5e1"/>
+    <text x="83" y="125.00" text-anchor="end">4</text>
+    <path d="M96 75.00H488" stroke="#cbd5e1"/>
+    <text x="83" y="81.00" text-anchor="end">5</text>
+    <path d="M96 75V295H488" fill="none" stroke="#334155" stroke-width="2"/>
+    <polyline points="96.00,273.00 488.00,97.00" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round"/>
+    <text transform="translate(28 185) rotate(-90)" text-anchor="middle">Tensión (V)</text>
+    <text x="292" y="352" text-anchor="middle" font-weight="600">Presión (bar)</text>
+    <text x="292" y="383" text-anchor="middle" fill="#334155">Ejemplo de salida: 0,5–4,5 V</text>
+  </g>
+</svg>
