@@ -26,6 +26,7 @@ export interface Sensor {
   imgSensor: string;
   imgCurve: string;
   imgDiagram?: string;
+  photoSource?: { label: string; url: string };
   curveShared?: boolean;
   videoTimestampSec?: number;
 }

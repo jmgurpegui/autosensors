@@ -472,6 +472,17 @@ export function CatalogView({ onZoomImage, onPracticeCategory }: CatalogViewProp
                     />
                   </button>
                 )}
+                {detailImageTab === 'sensor' && selectedSensor.photoSource && (
+                  <a
+                    href={selectedSensor.photoSource.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-9 items-center gap-1.5 text-xs text-slate-700 underline underline-offset-2 hover:text-blue-700"
+                  >
+                    {selectedSensor.photoSource.label}
+                    <ExternalLink aria-hidden="true" className="size-3" />
+                  </a>
+                )}
                 {detailImageTab === 'curve' && selectedSensor.curveShared && (
                   <p className="text-xs text-slate-600">Curva genérica de un termistor NTC. Consulta los valores del sensor del vehículo.</p>
                 )}

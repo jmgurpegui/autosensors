@@ -284,7 +284,9 @@ export const SENSORS: Sensor[] = [
     dtcs: ['P0115', 'P0116', 'P0117', 'P0118'],
     workshopTip:
       'Una lectura de -40°C en diagnosis suele indicar circuito abierto o conector sulfatado; +140°C apunta a cortocircuito a masa.',
-    imgSensor: '/assets/aistudio/sensor_10_ect_3765e1d7.png',
+    imgSensor: '/assets/sensores/ect.webp',
+    imgDiagram: '/assets/aistudio/sensor_10_ect_3765e1d7.png',
+    photoSource: { label: 'Bosch Motorsport · NTC M12', url: 'https://www.bosch-motorsport.com/products/sensors/temperature/temperature-sensor-ntc-m12/' },
     curveShared: true,
     imgCurve: '/assets/aistudio/curva_10_ect_02a59d7b.png',
     videoTimestampSec: 551,
@@ -469,7 +471,9 @@ export const SENSORS: Sensor[] = [
     dtcs: ['C1A00', 'U0415'],
     workshopTip:
       'Inspecciona el soporte y el ángulo de desalineación en valores reales; pequeñas desviaciones >1° bloquean el ACC.',
-    imgSensor: '/assets/aistudio/sensor_18_radar_frontal_77ghz_a2af5e83.png',
+    imgSensor: '/assets/sensores/radar-frontal.webp',
+    imgDiagram: '/assets/aistudio/sensor_18_radar_frontal_77ghz_a2af5e83.png',
+    photoSource: { label: 'Bosch Mobility · Radar Premium', url: 'https://www.bosch-mobility.com/en/solutions/sensors/radar-sensor/' },
     imgCurve: '/assets/aistudio/curva_18_radar_frontal_77ghz_24bf08f9.png',
     videoTimestampSec: 1480,
   },
@@ -625,7 +629,9 @@ export const SENSORS: Sensor[] = [
     dtcs: ['C0031', 'C0034', 'C0035'],
     workshopTip:
       'Nunca midas resistencia con óhmetro en un sensor ABS activo (puede dañarse); comprueba corriente 7/14 mA con pinza amperimétrica o resistencia en serie.',
-    imgSensor: '/assets/aistudio/sensor_25_velocidad_rueda_wss_d63f428b.png',
+    imgSensor: '/assets/sensores/velocidad-rueda.webp',
+    imgDiagram: '/assets/aistudio/sensor_25_velocidad_rueda_wss_d63f428b.png',
+    photoSource: { label: 'Bosch Mobility · sensor activo de rueda', url: 'https://www.bosch-mobility.com/en/solutions/sensors/wheel-speed-sensor/' },
     imgCurve: '/assets/aistudio/curva_25_velocidad_rueda_wss_40385c8b.png',
     videoTimestampSec: 1100,
   },
@@ -648,7 +654,9 @@ export const SENSORS: Sensor[] = [
     dtcs: ['C0051', 'C1230'],
     workshopTip:
       'Con ruedas rectas el valor en diagnosis debe marcar 0,0° (±1°); tras desconectar batería o alinear, realiza calibración de punto cero.',
-    imgSensor: '/assets/aistudio/sensor_26_angulo_direccion_sas_62990f82.png',
+    imgSensor: '/assets/sensores/angulo-direccion.webp',
+    imgDiagram: '/assets/aistudio/sensor_26_angulo_direccion_sas_62990f82.png',
+    photoSource: { label: 'Bosch Motorsport · LWS', url: 'https://www.bosch-motorsport.com/products/sensors/steering-wheel-angle/steering-wheel-angle-sensor-lws/' },
     imgCurve: '/assets/aistudio/curva_26_angulo_direccion_sas_7569a914.png',
     videoTimestampSec: 1308,
   },
@@ -665,14 +673,16 @@ export const SENSORS: Sensor[] = [
     location: 'En el centro de gravedad: atornillado al túnel central o dentro de la centralita ESP.',
     protocol: 'Bus CAN de alta velocidad o bus SPI interno hacia el procesador del módulo ESP.',
     curveDesc:
-      'Respuesta centrada en 2,50V (0°/s en reposo), variando simétricamente entre 0,5V y 4,5V según sentido de giro.',
+      'En diagnosis, la velocidad de guiñada en reposo debe estar próxima a 0 °/s. El ejemplo Bosch MM7.10 transmite la medida por CAN.',
     diagnosis:
       'Intervenciones parásitas del ESP en recta, testigo de estabilidad fijo e inhabilitación del sistema.',
     dtcs: ['C1095', 'C1096', 'C1234'],
     workshopTip:
       'Comprueba que el soporte esté firme sin holguras; si se desmonta o sustituye, ejecuta calibración sobre suelo completamente horizontal.',
-    imgSensor: '/assets/aistudio/sensor_27_aceleracion_gui_ada_esp_5730276e.png',
-    imgCurve: '/assets/aistudio/curva_27_aceleracion_gui_ada_esp_5730276e.png',
+    imgSensor: '/assets/sensores/guinada.webp',
+    imgDiagram: '/assets/aistudio/sensor_27_aceleracion_gui_ada_esp_5730276e.png',
+    photoSource: { label: 'Bosch Motorsport · MM7.10', url: 'https://www.bosch-motorsport.com/products/sensors/vehicle-dynamics/inertial-measurement-unit-mm7-10/' },
+    imgCurve: '',
     videoTimestampSec: 1339,
   },
   {
@@ -737,7 +747,9 @@ export const SENSORS: Sensor[] = [
     dtcs: ['B0001', 'B0002', 'B1001'],
     workshopTip:
       'Norma PRL obligatoria (RA5): desconecta la batería y espera el tiempo de descarga de condensadores antes de manipular conectores amarillos SRS.',
-    imgSensor: '/assets/aistudio/sensor_30_crash_sensor_airbag_18f89b1a.png',
+    imgSensor: '/assets/sensores/impacto.webp',
+    imgDiagram: '/assets/aistudio/sensor_30_crash_sensor_airbag_18f89b1a.png',
+    photoSource: { label: 'Bosch Mobility · PAS', url: 'https://www.bosch-mobility.com/en/solutions/sensors/peripheral-acceleration-sensor/' },
     imgCurve: '/assets/aistudio/curva_30_crash_sensor_airbag_bee2d82a.png',
     videoTimestampSec: 1447,
   },
@@ -760,7 +772,9 @@ export const SENSORS: Sensor[] = [
     dtcs: ['B00A0', 'B00A1'],
     workshopTip:
       'Nunca te arrodilles sobre la banqueta del copiloto durante reparaciones interiores: fractura las pistas conductoras de la esterilla FSR.',
-    imgSensor: '/assets/aistudio/sensor_31_ocupacion_asiento_sbr_b81c9ea6.png',
+    imgSensor: '/assets/sensores/ocupacion-asiento.webp',
+    imgDiagram: '/assets/aistudio/sensor_31_ocupacion_asiento_sbr_b81c9ea6.png',
+    photoSource: { label: 'IEE · esterilla SBR', url: 'https://iee-sensing.com/automotive/safety-and-comfort/seat-belt-reminder/' },
     imgCurve: '/assets/aistudio/curva_31_ocupacion_asiento_sbr_d26ccc8f.png',
   },
   {
